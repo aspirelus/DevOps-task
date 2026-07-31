@@ -15,6 +15,7 @@ services:
       timeout: 5s
       retries: 5
   web:
+    image: ghcr.io/aspirelus/devops-task:5ed12b4
     build: .
     ports:
       - "3000:3000"

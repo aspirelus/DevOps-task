@@ -63,3 +63,20 @@ jobs:
 
       - name: Image digest
         run: echo "Image pushed with digest ${{ steps.push.outputs.digest }}"
+
+  auto-merge:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    permissions:
+      contents: write
+      pull-requests: write
+    
+    steps:
+      - name: Auto-merge PR
+        uses: peter-evans/enable-pull-request-automerge@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          pull_request_number: ${{ github.event.pull_request.number }}
+          merge-method: squash

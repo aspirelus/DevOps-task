@@ -74,6 +74,9 @@ jobs:
       pull-requests: write
     
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
       - name: Auto-merge PR
         uses: peter-evans/enable-pull-request-automerge@v3
         with:

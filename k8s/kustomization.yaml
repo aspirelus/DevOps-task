@@ -5,8 +5,8 @@ namespace: devops-task
 
 resources:
   - namespace.yaml
-  - pod-postgres.yaml
-  - service-postgres.yaml
-  - pod.yaml
-  - service.yaml
   - secret.yaml
+  - deployment-postgres.yaml   # DB as Deployment (not Pod)
+  - service-postgres.yaml
+  - deployment.yaml            # App as Deployment (not Pod)
+  - service.yaml

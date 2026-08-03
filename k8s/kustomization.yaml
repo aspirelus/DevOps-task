@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: devops-task
+
+resources:
+  - namespace.yaml
+  - pod-postgres.yaml
+  - service-postgres.yaml
+  - pod.yaml
+  - service.yaml
+  - secret.yaml

@@ -17,6 +17,9 @@ build
 # Other
 .env
 
+# Kubernetes secrets
+k8s/secret.yaml
+
 .byebug_history
 
 # Ignore master key for decrypting credentials and more.

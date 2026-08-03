@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: webserver
+  namespace: devops-task
+  labels:
+    app: webserver
+spec:
+  initContainers:
+  - name: wait-for-db
+    image: postgres:17
+    command: ['sh', '-c', 'until pg_isready -h postgres -U devop_test; do sleep 2; done']
+  - name: db-setup
+    image: ghcr.io/aspirelus/devops-task:5ed12b4
+    command: ['sh', '-c', 'bin/rails db:prepare && bin/rails db:seed']
+    env:
+      - name: RAILS_ENV
+        value: production
+      - name: DATABASE_URL
+        valueFrom:
+          secretKeyRef:
+            name: rails-secrets
+            key: DATABASE_URL
+      - name: SECRET_KEY_BASE
+        valueFrom:
+          secretKeyRef:
+            name: rails-secrets
+            key: SECRET_KEY_BASE
+  containers:
+    - name: rails
+      image: ghcr.io/aspirelus/devops-task:5ed12b4
+      ports:
+        - containerPort: 3000
+      env:
+        - name: RAILS_ENV
+          value: production
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: rails-secrets
+              key: DATABASE_URL
+        - name: SECRET_KEY_BASE
+          valueFrom:
+            secretKeyRef:
+              name: rails-secrets
+              key: SECRET_KEY_BASE
+  imagePullSecrets:
+    - name: ghcr-credentials
